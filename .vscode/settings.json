@@ -1,0 +1,10 @@
+{
+    //  bloque de Windows desde Ubuntu
+    "C_Cpp.dimInactiveRegions": false,
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/include"
+    ],
+    "files.associations": {
+        "*.h": "cpp"
+    }
+}
