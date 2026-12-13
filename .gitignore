@@ -1,0 +1,5 @@
+# Archivos que se vuelven a crear al compilar
+/build/
+shamir
+test_shamir
+*.o
