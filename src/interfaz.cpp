@@ -147,9 +147,13 @@ long long pedir_primo(void) {
 //-------------------------------------------------------------//
 // Menú principal
 //-------------------------------------------------------------//
-
+int prueba = 0;
 int mostrar_menu_principal(void) {
+    if(prueba == 0){
     mostrar_cabecera("MENÚ PRINCIPAL");
+        prueba++;
+    }
+
     printf("  [1] Generar y repartir un secreto\n");
     printf("  [2] Reconstruir un secreto\n");
     printf("  [3] Información sobre el algoritmo\n");
@@ -160,7 +164,7 @@ int mostrar_menu_principal(void) {
 }
 
 void mostrar_informacion(void) {
-    mostrar_cabecera("INFORMACIÓN");
+    //mostrar_cabecera("INFORMACIÓN");
     puts("El secreto es f(0) y cada share es un punto del polinomio");
     puts("Con t shares podemos recuperar f(0) usando Lagrange");
     puts("Con menos de t, hay varios secretos posibles");
@@ -179,11 +183,15 @@ void mostrar_participaciones(const Participacion *participaciones,
 
     printf("\n%sENTREGA 1 SHARE A CADA PERSONA:%s\n\n",
            color("\033[1;32m"), color("\033[0m"));
+    printf("==========================================================\n");
 
-    for (i = 0; i < cantidad; i++) {
-        printf("  ID=%lld  share=%lld\n",
-               participaciones[i].id, participaciones[i].valor);
-    }
+for (i = 0; i < cantidad; i++) {
+    printf("|  ID = %-10lld          | SHARE = %-10lld         |\n",
+           participaciones[i].id,
+           participaciones[i].valor);
+}
+
+printf("==========================================================\n");
 }
 
 void mostrar_faltan_participaciones(size_t cantidad, size_t umbral) {
